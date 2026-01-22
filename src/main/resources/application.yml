@@ -1,0 +1,60 @@
+# Spring Boot configuration file
+# YAML format is more readable than properties files
+
+spring:
+  # Application name (shown in logs, monitoring tools)
+  application:
+    name: todo-app
+
+  # Database configuration
+  datasource:
+    # JDBC URL for H2 in-memory database
+    # "mem:tododb" means it's stored in RAM, lost on restart
+    url: jdbc:h2:mem:tododb
+    driver-class-name: org.h2.Driver
+    # Default H2 credentials
+    username: sa
+    password:
+  
+  # H2 Console: Web UI to view database
+  # Access at: http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # JPA/Hibernate configuration
+  jpa:
+    # Show SQL queries in console (helpful for learning/debugging)
+    show-sql: true
+    # Format SQL for readability
+    properties:
+      hibernate:
+        format_sql: true
+    # How to handle database schema
+    # "update" = create tables if missing, update if needed
+    # Production would use "validate" with proper migrations
+    hibernate:
+      ddl-auto: update
+    # Defer database initialization until after schema creation
+    defer-datasource-initialization: true
+
+# Server configuration
+server:
+  # Port where application runs
+  # Access your API at: http://localhost:8080
+  port: 8080
+  # Error handling
+  error:
+    # Include error message in response (helpful for debugging)
+    include-message: always
+
+# Logging configuration
+logging:
+  level:
+    # Show INFO level logs for our application
+    com.nishant.todoapp: INFO
+    # Show SQL queries (complementary to show-sql)
+    org.hibernate.SQL: DEBUG
+    # Show query parameters (helpful for debugging)
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
